@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Work_Tasks.Work_Process"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Work_Tasks"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel x:Name="Text_Header_Activity" Grid.Row="0">
+                <TextBlock Text="សកម្មភាពការងារប្រចាំថ្ងៃ"
+                   Style="{StaticResource KH_Title}"
+                   Margin="10"/>
+            </StackPanel>
+
+            <StackPanel x:Name="Enter_Content" Grid.Row="1" >
+                <ScrollView x:Name="Scroll_Enter_Content" MaxHeight="280" Margin="10" ContentOrientation="Horizontal" HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Visible">
+                    <StackPanel>
+                        <RelativePanel>
+                            <TextBox x:Name="user_name"
+                             Text=""
+                             Header="ឈ្មោះ"
+                             Width="130"
+                             CornerRadius="3"
+                             Style="{StaticResource KH_TextBox}"/>
+                            <TextBox x:Name="user_department"
+                             Text=""
+                             Header="ដេប៉ាតឺម៉ង់"
+                             Width="130"
+                             CornerRadius="3"
+                             RelativePanel.RightOf="user_name"
+                             Margin="10,0,0,0"
+                             Style="{StaticResource KH_TextBox}"/>
+
+                            <StackPanel x:Name="user_datetime" RelativePanel.RightOf="user_department">
+                                <TextBlock Text="កាលបរិច្ឆេទ"
+                                   FontFamily="ms-appx:///Fonts/KhmerOSbattambang.ttf#Khmer OS Battambang"
+                                   FontSize="14"
+                                   Margin="10,0,0,0"/>
+
+                                <CalendarDatePicker x:Name="user_datetime1"
+                                            Width="130"
+                                            Height="40"
+                                            Margin="10,8,0,0"
+                                            DateChanged="user_datetime1_DateChanged"/>
+                            </StackPanel>
+
+                            <TextBox x:Name="user_numberofweek"
+                             Text=""
+                             Header="សប្ដាហ៍ទី"
+                             Width="130"
+                             Margin="10,0,0,0"
+                             IsReadOnly="True"
+                             CornerRadius="3"
+                             RelativePanel.RightOf="user_datetime"
+                             Style="{StaticResource KH_TextBox}"/>
+
+                            <ComboBox x:Name="user_state_dayofwork"
+                                      DisplayMemberPath="NameDate"
+                                      SelectedValuePath="Id"
+                              Header="ស្ថានភាពថ្ងៃធ្វើការ"
+                              Width="130"
+                              Margin="10,0,0,0"
+                              RelativePanel.RightOf="user_numberofweek"
+                              Style="{StaticResource KH_Combobox}"/>
+
+
+                        </RelativePanel>
+                    </StackPanel>
+                </ScrollView>
+
+            </StackPanel>
+
+            <StackPanel x:Name="Insert_Work_Content" Grid.Row="2" BorderBrush="Green" BorderThickness="2" CornerRadius="3">
+                <ScrollView x:Name="Scroll_Insert_Content" MaxHeight="280" Margin="10" ContentOrientation="Horizontal" HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Visible">
+                    <StackPanel>
+                        <RelativePanel>
+                            <ComboBox x:Name="type_of_work"
+                                      DisplayMemberPath="Name"
+                                      SelectedValuePath="Id"
+                              Header="ប្រភេទការងារ"
+                              Width="130"
+                              CornerRadius="3"                                    
+                              Style="{StaticResource KH_Combobox}"/>
+                            <ComboBox x:Name="type_of_problem"
+                                      DisplayMemberPath="Name"
+                                      SelectedValuePath="Id"
+                              Header="ប្រភេទបញ្ហា"
+                              Width="130"
+                             CornerRadius="3"                                    
+                              Style="{StaticResource KH_Combobox}"
+                              RelativePanel.RightOf="type_of_work"
+                              Margin="10,0,0,0"/>
+                            <ComboBox x:Name="building_location_1"
+                                      DisplayMemberPath="Name"
+                                      SelectedValuePath="Id"
+                              Header="អគារ"
+                              Width="130"
+                              CornerRadius="3"                                     
+                              Style="{StaticResource KH_Combobox}"
+                              RelativePanel.RightOf="type_of_problem"
+                              Margin="10,0,0,0"/>
+                            <ComboBox x:Name="building_location_2"
+                                      DisplayMemberPath="Name"
+                                      SelectedValuePath="Id"
+                              Header="តំបន់"
+                              Width="130"
+                              CornerRadius="3"                                   
+                              Style="{StaticResource KH_Combobox}"
+                              RelativePanel.RightOf="building_location_1"
+                              Margin="10,0,0,0"/>
+                            <ComboBox x:Name="machine_name"
+                                      DisplayMemberPath="Name"
+                                      SelectedValuePath="Id"
+                                      Header="ឈ្មោះម៉ាស៊ីន"
+                                      Width="130"
+                                      CornerRadius="3"
+                                      Style="{StaticResource KH_Combobox}"
+                                      RelativePanel.RightOf="building_location_2"
+                                      Margin="10,0,0,0"/>
+                            <TextBox x:Name="machine_number"
+                             Header="លេខម៉ាស៊ីន"
+                             Width="130"
+                             CornerRadius="3"
+                             Style="{StaticResource KH_TextBox}"
+                             RelativePanel.RightOf="machine_name"
+                             Margin="10,0,0,0"/>
+                            <TextBox x:Name="other_location"
+                             Header="ទីតាំងផ្សេងៗ"
+                             Width="130"
+                             CornerRadius="3"                                 
+                             Style="{StaticResource KH_TextBox}"
+                             RelativePanel.RightOf="machine_number"
+                             Margin="10,0,0,0"/>
+                            <TextBox x:Name="work_description"
+                             Header="រៀបរាប់អំពីការងារ"
+                             Width="835"
+                             CornerRadius="3"                                    
+                             Style="{StaticResource KH_TextBox}"
+                             RelativePanel.Below="type_of_work"
+                             Margin="0,10,0,0"/>
+                            <TextBox x:Name="solutioin_description"
+                              Header="រៀបរាប់អំពីដំណោះស្រាយ"
+                              Width="835"
+                              CornerRadius="3"                                    
+                              Style="{StaticResource KH_TextBox}"
+                              RelativePanel.Below="work_description"
+                              Margin="0,10,0,0"/>
+                            <NumberBox
+                            x:Name="time_solve"
+                            Header="រយៈពេលដោះស្រាយ (នាទី)"
+                            Value="1"
+                            SpinButtonPlacementMode="Compact"
+                            SmallChange="10"
+                            LargeChange="100" 
+                            Margin="10,10,0,0"
+                            Style="{StaticResource KH_NumberBox}"
+                            RelativePanel.RightOf="solutioin_description"
+                            RelativePanel.Below="work_description"/>
+                            <ComboBox x:Name="work_state"
+                                      DisplayMemberPath="Name"
+                                      SelectedValuePath="Id"
+                              Header="ស្ថានភាពការងារ"
+                              Width="130"
+                              Margin="10"
+                              Style="{StaticResource KH_Combobox}"
+                              RelativePanel.Below="work_description"
+                              RelativePanel.RightOf="time_solve"/>
+
+                            
+                        </RelativePanel>
+                    </StackPanel>
+                </ScrollView>
+            </StackPanel>
+
+            <StackPanel x:Name="Panal_Button" Grid.Row="3" Orientation="Horizontal" Margin="5">
+                <Button x:Name="btn_save_work" Width="120" Click="btn_save_work_click">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Images/Logo/icons8-save-close-48.png" 
+                               Width="30"/>
+                        <TextBlock Text="រក្សាទុក"
+                                   Style="{StaticResource KH_Normal}"
+                                   FontSize="12"
+                                   Margin="3,10,0,0"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="btn_edit_work" Width="120" Margin="5,0,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Images/Logo/icons8-edit-48.png" 
+                               Width="30"/>
+
+                        <TextBlock Text="កែសម្រួល"
+                                   Style="{StaticResource KH_Normal}"
+                                   FontSize="12"
+                                   Margin="3,10,0,0"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="btn_delete_work" Width="120" Margin="5,0,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Images/Logo/icons8-delete-48.png" 
+                               Width="30"/>
+                        <TextBlock Text="លុប"
+                                   Style="{StaticResource KH_Normal}"
+                                   FontSize="12"
+                                   Margin="3,10,0,0"/>
+                    </StackPanel>
+                </Button>
+
+                <ProgressRing x:Name="SavingRing" 
+                              Width="20" 
+                              Height="20" 
+                              IsActive="False" 
+                              Visibility="Collapsed"
+                              Margin="10"/>
+
+                <TextBlock x:Name="StatusText" 
+                           Style="{StaticResource KH_Normal}"
+                           Margin="10"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

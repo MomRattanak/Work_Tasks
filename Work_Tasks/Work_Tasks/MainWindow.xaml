@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="Work_Tasks.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Work_Tasks"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="Work_Tasks">
+
+    <Grid>
+
+        <NavigationView x:Name="NavView"
+                 Loaded="NavView_Loaded"
+                 IsSettingsVisible="False"
+                 ItemInvoked="NavView_ItemInvoked"
+                 BackRequested="NavView_BackRequested">
+            <NavigationView.PaneHeader>
+                <Image Source="/Images/Logo/Sailun-logo-2020-1-2048x282.png"
+                    Width="400" 
+                    Height="30"
+                    Margin="-40,0,0,0"/>
+            </NavigationView.PaneHeader>
+
+            <NavigationView.AutoSuggestBox>
+                <AutoSuggestBox x:Name="NavViewSearchBox" QueryIcon="Find"/>
+            </NavigationView.AutoSuggestBox>
+
+            <NavigationView.MenuItems>
+                <NavigationViewItem Tag="Work_Tasks.HomePage" Content="ទំព័រដើម" Style="{StaticResource KH_Navigate}" Icon="Home"/>
+
+                <NavigationViewItem Tag="Work_Tasks.Work_Process" Content="សកម្មភាពការងារ" Style="{StaticResource KH_Navigate}">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE762;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem Tag="Work_Tasks.Work_Report" Content="របាយការណ៍" Style="{StaticResource KH_Navigate}">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE9F9;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+
+            <NavigationView.FooterMenuItems>
+                <NavigationViewItem Tag="Work_Tasks.SettingsPage" Content="ការកំណត់" Style="{StaticResource KH_Navigate}">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE713;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem Tag="Work_Tasks.About" Content="អំពីកម្មវិធី" Style="{StaticResource KH_Navigate}">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xF22C;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.FooterMenuItems>
+            <Frame x:Name="ContentFrame" IsTabStop="True"
+                   NavigationFailed="ContentFrame_NavigationFailed"/>
+
+        </NavigationView>
+
+    </Grid>
+</Window>

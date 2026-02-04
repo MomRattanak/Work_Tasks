@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="Work_Tasks.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Work_Tasks">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+                <!-- Other merged dictionaries here -->
+            </ResourceDictionary.MergedDictionaries>
+            <!-- Other app resources here -->
+
+            <!--KH Title-->
+            <Style x:Key="KH_Title" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="ms-appx:///Fonts/KhmerOSmuollight.ttf#Khmer OS Muol Light"/>
+                <Setter Property="FontSize" Value="24"/>
+            </Style>
+            
+            <!--KH Normal-->
+            <Style x:Key="KH_Normal" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="ms-appx:///Fonts/KhmerOSbattambang.ttf#Khmer OS Battambang"/>
+                <Setter Property="FontSize" Value="14"/>
+            </Style>
+
+            <!--Navigation Style-->
+            <Style x:Key="KH_Navigate" TargetType="NavigationViewItem">
+                <Setter Property="FontFamily" Value="ms-appx:///Fonts/KhmerOSbattambang.ttf#Khmer OS Battambang"/>
+                <Setter Property="FontSize" Value="14"/>
+            </Style>
+
+            <!--TextBox Style-->
+            <Style x:Key="KH_TextBox" TargetType="TextBox">
+                <Setter Property="FontFamily" Value="ms-appx:///Fonts/KhmerOSbattambang.ttf#Khmer OS Battambang"/>
+                <Setter Property="FontSize" Value="14"/>
+            </Style>
+
+            <!--Calander KH-->
+            <Style x:Key="KH_Calander" TargetType="CalendarDatePicker">
+                <Setter Property="FontFamily" Value="ms-appx:///Fonts/KhmerOSbattambang.ttf#Khmer OS Battambang"/>
+                <Setter Property="FontSize" Value="14"/>
+            </Style>
+
+            <!--Combobox KH-->
+            <Style x:Key="KH_Combobox" TargetType="ComboBox">
+                <Setter Property="FontFamily" Value="ms-appx:///Fonts/KhmerOSbattambang.ttf#Khmer OS Battambang"/>
+                <Setter Property="FontSize" Value="14"/>
+            </Style>
+
+            <!--Number Box KH-->
+            <Style x:Key="KH_NumberBox" TargetType="NumberBox">
+                <Setter Property="FontFamily" Value="ms-appx:///Fonts/KhmerOSbattambang.ttf#Khmer OS Battambang"/>
+                <Setter Property="FontSize" Value="14"/>
+            </Style>
+            
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
